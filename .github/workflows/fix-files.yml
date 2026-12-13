@@ -1,0 +1,31 @@
+name: Fix file names
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move vendored SheetJS and drop stray copies
+        run: |
+          set -e
+          changed=0
+          if [ -f js/9-xlsx.full.min.js ] && [ ! -f js/xlsx.full.min.js ]; then
+            git mv js/9-xlsx.full.min.js js/xlsx.full.min.js
+            changed=1
+          fi
+          for f in 4-app.js 5-xlsx.full.min.js 6-vector_logo_circle.png 7-app_icon.ico; do
+            if [ -f "$f" ]; then
+              git rm -q "$f"
+              changed=1
+            fi
+          done
+          if [ "$changed" = "1" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Fix file names: move SheetJS into js/ and remove stray copies"
+            git push
+          fi
