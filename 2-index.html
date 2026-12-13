@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>شركة فيكتورز لإدارة العاملين | نظام تسجيل الحضور والانصراف - VECTOR</title>
+  <link rel="icon" type="image/x-icon" href="assets/app_icon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Victors Staff Management App Header
+       ========================================================================= -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-logo-wrapper" onclick="switchView('homePortalView')" title="العودة للواجهة الرئيسية">
+        <img src="assets/vector_logo_circle.png" class="brand-logo-img" alt="شركة فيكتورز لإدارة العاملين">
+      </div>
+      <div class="brand-text">
+        <h1>
+          <span>شركة فيكتورز لإدارة العاملين</span>
+          <span class="brand-en">VICTORS STAFF MANAGEMENT</span>
+        </h1>
+        <p>نظام الحضور والانصراف الذكي وشؤون العاملين</p>
+      </div>
+    </div>
+
+    <!-- Live Date and Time -->
+    <div class="clock-section">
+      <div class="live-date" id="liveClockDate">--/--/----</div>
+      <div class="live-time" id="liveClockTime">00:00:00</div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="header-actions">
+      <button type="button" class="btn-nav active" data-target="homePortalView">
+        <span>🏠</span> الواجهة الرئيسية
+      </button>
+      <button type="button" class="btn-nav" data-target="terminalView">
+        <span>⏰</span> تسجيل حضور / انصراف
+      </button>
+      <button type="button" class="btn-nav" data-target="liveFeedView">
+        <span>📋</span> كشف اليوم المباشر
+      </button>
+      <button type="button" class="btn-nav btn-admin-gate" data-target="adminView">
+        <span>🔒</span> لوحة الإدارة (Admin)
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Main Content Container
+       ========================================================================= -->
+  <main class="main-wrapper">
+
+    <!-- VIEW 0: Home Portal / Launch Interface (واجهة فتح وبداية البرنامج) -->
+    <section id="homePortalView" class="view-section active">
+      <div class="portal-hero">
+        <div class="portal-logo-wrapper">
+          <img src="assets/vector_logo_circle.png" class="portal-main-logo" alt="شركة فيكتورز لإدارة العاملين">
+        </div>
+        <h2>شركة فيكتورز لإدارة العاملين</h2>
+        <div class="portal-en-title">VICTORS STAFF MANAGEMENT</div>
+        <p>
+          مرحباً بك في المنظومة الرقمية لإدارة وتسجيل الحضور والانصراف ومتابعة أوقات العمل وشؤون العاملين بشركة فيكتورز.
+        </p>
+        <div class="portal-live-clock-badge">
+          <span>📅 <strong id="portalLiveDate">--/--/----</strong></span>
+          <span>•</span>
+          <span>⏰ <strong id="portalLiveTime">00:00:00</strong></span>
+        </div>
+      </div>
+
+      <!-- Action Cards -->
+      <div class="portal-grid">
+        <!-- Card 1: Punch Terminal -->
+        <div class="portal-card card-punch" onclick="switchView('terminalView')">
+          <div>
+            <div class="portal-card-header">
+              <div class="portal-card-icon">⏰</div>
+              <div>
+                <h3 class="portal-card-title">تسجيل حضور وانصراف</h3>
+                <div class="portal-card-subtitle">Employee Punch Terminal</div>
+              </div>
+            </div>
+            <p class="portal-card-desc">
+              تسجيل سريع لحركات حضور وانصراف الموظفين والمدربين بالكود الشخصي عبر لوحة الأرقام وحساب ساعات الدوام تلقائياً.
+            </p>
+          </div>
+          <button type="button" class="portal-card-btn">
+            <span>فتح شاشة تسجيل الحضور</span>
+            <span>➔</span>
+          </button>
+        </div>
+
+        <!-- Card 2: Live Feed -->
+        <div class="portal-card card-feed" onclick="switchView('liveFeedView')">
+          <div>
+            <div class="portal-card-header">
+              <div class="portal-card-icon">📋</div>
+              <div>
+                <h3 class="portal-card-title">كشف حركات اليوم</h3>
+                <div class="portal-card-subtitle">Today's Live Attendance</div>
+              </div>
+            </div>
+            <p class="portal-card-desc">
+              متابعة كشف الحضور والانصراف اللحظي لليوم الحالي، والاطلاع على أوقات الحضور وساعات العمل المسجلة.
+            </p>
+          </div>
+          <button type="button" class="portal-card-btn">
+            <span>عرض كشف اليوم المباشر</span>
+            <span>➔</span>
+          </button>
+        </div>
+
+        <!-- Card 3: Admin Panel -->
+        <div class="portal-card card-admin" onclick="openAdminModal()">
+          <div>
+            <div class="portal-card-header">
+              <div class="portal-card-icon">🔒</div>
+              <div>
+                <h3 class="portal-card-title">لوحة تحكم الإدارة</h3>
+                <div class="portal-card-subtitle">Admin & Management Panel</div>
+              </div>
+            </div>
+            <p class="portal-card-desc">
+              إضافة وتعديل بيانات الموظفين، تسجيل الإجازات والخصومات، وتصدير كشف الحضور الشهري الشامل إلى ملف Excel.
+            </p>
+          </div>
+          <button type="button" class="portal-card-btn">
+            <span>الدخول للوحة الإدارة</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Summary Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon icon-blue">👥</div>
+          <div>
+            <div class="stat-val" id="portalStatTotalEmployees">0</div>
+            <div class="stat-lbl">إجمالي العاملين المسجلين</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-green">✅</div>
+          <div>
+            <div class="stat-val" id="portalStatPresentToday">0</div>
+            <div class="stat-lbl">حضور اليوم في النادي</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon icon-red">🚪</div>
+          <div>
+            <div class="stat-val" id="portalStatDepartedToday">0</div>
+            <div class="stat-lbl">سجلوا انصراف اليوم</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Employee Punch Terminal -->
+    <section id="terminalView" class="view-section">
+      <div class="terminal-layout">
+        
+        <!-- Left: Punch Input Card & Numpad -->
+        <div class="card">
+          <div class="card-header-styled">
+            <h2 class="card-title">
+              <span>تسجيل حركة الموظف</span>
+            </h2>
+            <span class="card-badge">أدخل كودك الشخصي</span>
+          </div>
+
+          <div class="terminal-input-group">
+            <label for="terminalCodeInput">كود الموظف (Employee Code):</label>
+            <div class="input-with-action">
+              <input 
+                type="text" 
+                id="terminalCodeInput" 
+                class="terminal-code-input" 
+                placeholder="اكتب أو اضغط كود الموظف..." 
+                autofocus 
+                autocomplete="off"
+              >
+            </div>
+          </div>
+
+          <!-- Quick Virtual Touchpad -->
+          <div class="numpad-grid">
+            <button type="button" class="numpad-btn" data-val="1">1</button>
+            <button type="button" class="numpad-btn" data-val="2">2</button>
+            <button type="button" class="numpad-btn" data-val="3">3</button>
+            <button type="button" class="numpad-btn" data-val="4">4</button>
+            <button type="button" class="numpad-btn" data-val="5">5</button>
+            <button type="button" class="numpad-btn" data-val="6">6</button>
+            <button type="button" class="numpad-btn" data-val="7">7</button>
+            <button type="button" class="numpad-btn" data-val="8">8</button>
+            <button type="button" class="numpad-btn" data-val="9">9</button>
+            <button type="button" class="numpad-btn btn-clear" data-val="clear">مسح الكل</button>
+            <button type="button" class="numpad-btn" data-val="0">0</button>
+            <button type="button" class="numpad-btn" data-val="backspace">⌫ حذف</button>
+          </div>
+
+          <!-- Action Buttons: Punch In & Punch Out -->
+          <div class="punch-actions">
+            <button type="button" id="btnPunchIn" class="btn-punch btn-punch-in">
+              <strong>🟢 تسجيل حضور</strong>
+              <span class="btn-sub">Check-in بدء الدوام</span>
+            </button>
+            <button type="button" id="btnPunchOut" class="btn-punch btn-punch-out">
+              <strong>🔴 تسجيل انصراف</strong>
+              <span class="btn-sub">Check-out نهاية الدوام</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Status Feedback & Today's Feed -->
+        <div class="card status-display-card">
+          <div class="card-header-styled">
+            <h3 class="card-title">حالة التسجيل اللحظي</h3>
+            <span class="card-badge" style="background:#fde8ea; color:#d90429; font-weight:700;">VECTOR CLUB</span>
+          </div>
+
+          <!-- Dynamic Feedback Container -->
+          <div id="terminalFeedbackBox" class="terminal-feedback">
+            <img src="assets/vector_logo_circle.png" style="width:72px; height:72px; border-radius:50%; margin-bottom:12px; box-shadow:0 4px 15px rgba(217,4,41,0.25); border: 2px solid #ffffff;" alt="شركة فيكتورز لإدارة العاملين">
+            <div class="feedback-name">مرحباً بك في شركة فيكتورز لإدارة العاملين</div>
+            <div class="feedback-time">يرجى كتابة كود الموظف ثم الضغط على زر الحضور أو الانصراف</div>
+            <p style="margin-top: 15px; font-size: 13px; color: #94a3b8;">
+              يتم حفظ توقيت الحضور والانصراف تلقائياً في السجل الشهري
+            </p>
+          </div>
+
+          <!-- Quick Today's Activity Summary -->
+          <div class="recent-activity-box">
+            <div class="recent-activity-title">
+              <span>آخر الحركات المسجلة اليوم:</span>
+            </div>
+            <ul id="recentActivityList" class="activity-list">
+              <!-- Rendered via JS -->
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 2: Today's Full Live Feed -->
+    <section id="liveFeedView" class="view-section">
+      <div class="card">
+        <div class="card-header-styled">
+          <h2 class="card-title">كشف حركات اليوم المباشر</h2>
+          <button type="button" class="btn-primary" onclick="switchView('terminalView')">
+            ← العودة لشاشة التسجيل
+          </button>
+        </div>
+        <p style="color: var(--victos-text-muted); margin-bottom: 16px;">
+          يعرض هذا الجدول الموظفين الذين قاموا بتسجيل الحضور أو الانصراف خلال تاريخ اليوم.
+        </p>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>كود الموظف</th>
+                <th>اسم الموظف</th>
+                <th>القسم</th>
+                <th>وقت الحضور</th>
+                <th>وقت الانصراف</th>
+                <th>إجمالي ساعات العمل</th>
+              </tr>
+            </thead>
+            <tbody id="liveFeedTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Admin Dashboard (Password Protected) -->
+    <section id="adminView" class="view-section">
+      <div class="admin-container">
+        
+        <!-- Statistics Bar -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-blue">👥</div>
+            <div>
+              <div class="stat-val" id="statTotalEmployees">0</div>
+              <div class="stat-lbl">إجمالي الموظفين المسجلين</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-green">✅</div>
+            <div>
+              <div class="stat-val" id="statPresentToday">0</div>
+              <div class="stat-lbl">حضور اليوم في فيكتوس</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-red">🚪</div>
+            <div>
+              <div class="stat-val" id="statDepartedToday">0</div>
+              <div class="stat-lbl">سجلوا انصراف اليوم</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-navbar">
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn active" data-tab="adminTabEmployees">
+              👥 بيانات الموظفين
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="adminTabAttendance">
+              🕒 سجل الحضور والانصراف
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="adminTabLeaves">
+              🌴 الإجازات والخصومات
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="adminTabReports">
+              📊 كشف الحضور الشهري وإكسيل (Excel)
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="adminTabBackup">
+              💾 النسخ الاحتياطي
+            </button>
+          </div>
+
+          <div class="admin-action-tools">
+            <button type="button" id="btnAdminLogout" class="btn-danger" style="font-size: 13px;">
+              🔒 قفل لوحة الإدارة
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 1: Employees Management -->
+        <div id="adminTabEmployees" class="admin-tab-content active">
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header-styled">
+              <h3 class="card-title">إضافة / تعديل موظف</h3>
+              <span class="card-badge">شركة فيكتوس Victos</span>
+            </div>
+            
+            <form id="addEmployeeForm">
+              <input type="hidden" id="empEditIdInput">
+              
+              <div class="form-grid">
+                <!-- Employee Code (Optional/Auto) -->
+                <div class="form-group">
+                  <label for="empCodeInput">كود الموظف (اختياري للإدارة):</label>
+                  <div style="display:flex; gap:8px;">
+                    <input 
+                      type="text" 
+                      id="empCodeInput" 
+                      class="input-field" 
+                      placeholder="مثال: 104 (أو اضغط تلقائي)" 
+                      style="margin:0;"
+                    >
+                    <button type="button" id="btnAutoGenerateCode" class="btn-secondary" style="white-space:nowrap;">
+                      توليد تلقائي
+                    </button>
+                  </div>
+                  <small>يمكن تحديد الكود يدوياً أو تركه ليتولد تلقائياً</small>
+                </div>
+
+                <!-- Employee Name -->
+                <div class="form-group">
+                  <label for="empNameInput">اسم الموظف الرباعي: *</label>
+                  <input type="text" id="empNameInput" class="input-field" placeholder="أدخل اسم الموظف بالكامل" required>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="form-group">
+                  <label for="empPhoneInput">رقم التليفون الخاص به: *</label>
+                  <input type="tel" id="empPhoneInput" class="input-field" placeholder="مثال: 01012345678" required>
+                </div>
+
+                <!-- Home Address -->
+                <div class="form-group">
+                  <label for="empAddressInput">عنوان المنزل: *</label>
+                  <input type="text" id="empAddressInput" class="input-field" placeholder="المدينة - المنطقة - الشارع" required>
+                </div>
+
+                <!-- Date of Birth -->
+                <div class="form-group">
+                  <label for="empBirthDateInput">تاريخ الميلاد: *</label>
+                  <input type="date" id="empBirthDateInput" class="input-field" required>
+                </div>
+
+                <!-- Department / Job Title -->
+                <div class="form-group">
+                  <label for="empDeptInput">القسم / الوظيفة:</label>
+                  <input type="text" id="empDeptInput" class="input-field" placeholder="مثال: المبيعات / التسويق / الحسابات">
+                </div>
+              </div>
+
+              <div style="margin-top: 16px; display:flex; gap: 10px;">
+                <button type="submit" id="btnSubmitEmployee" class="btn-primary">
+                  💾 حفظ الموظف في النظام
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Employees Table -->
+          <div class="card">
+            <div class="card-header-styled">
+              <h3 class="card-title">قائمة الموظفين المسجلين مسبقاً</h3>
+              <div>
+                <input 
+                  type="text" 
+                  id="searchEmployeeInput" 
+                  class="input-field" 
+                  placeholder="🔍 بحث بالاسم أو الكود..." 
+                  style="width: 250px; margin:0; padding: 8px 12px; font-size:13px;"
+                >
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الكود</th>
+                    <th>اسم الموظف</th>
+                    <th>رقم الهاتف</th>
+                    <th>عنوان المنزل</th>
+                    <th>تاريخ الميلاد</th>
+                    <th>القسم</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="employeesTableBody">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 2: Attendance Logs -->
+        <div id="adminTabAttendance" class="admin-tab-content">
+          <div class="card">
+            <div class="card-header-styled">
+              <h3 class="card-title">سجل حركات الحضور والانصراف</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>كود الموظف</th>
+                    <th>اسم الموظف</th>
+                    <th>وقت الحضور</th>
+                    <th>وقت الانصراف</th>
+                    <th>المدة</th>
+                    <th>الحالة</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAttendanceTableBody">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 3: Leaves & Deductions -->
+        <div id="adminTabLeaves" class="admin-tab-content">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            
+            <!-- Leave Form & List -->
+            <div class="card">
+              <div class="card-header-styled">
+                <h3 class="card-title">🌴 تسجيل إجازة لموظف</h3>
+              </div>
+              <form id="addLeaveForm">
+                <div class="form-group">
+                  <label for="leaveEmployeeSelect">اختر الموظف:</label>
+                  <select id="leaveEmployeeSelect" class="input-field" required>
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="leaveDateInput">تاريخ الإجازة:</label>
+                  <input type="date" id="leaveDateInput" class="input-field" required>
+                </div>
+                <div class="form-group">
+                  <label for="leaveTypeSelect">نوع الإجازة:</label>
+                  <select id="leaveTypeSelect" class="input-field">
+                    <option value="سنوية">سنوية اعتيادية</option>
+                    <option value="عارضة">عارضة</option>
+                    <option value="مرضي">إجازة مرضية</option>
+                    <option value="رسمية">عطلة رسمية</option>
+                    <option value="بدون مرتب">إجازة بدون مرتب</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="leaveNotesInput">ملاحظات / السبب:</label>
+                  <input type="text" id="leaveNotesInput" class="input-field" placeholder="سبب الإجازة">
+                </div>
+                <button type="submit" class="btn-success">تسجيل الإجازة</button>
+              </form>
+
+              <div class="table-responsive" style="margin-top:20px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>كود</th>
+                      <th>الاسم</th>
+                      <th>التاريخ</th>
+                      <th>النوع</th>
+                      <th>حذف</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leavesTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Deduction Form & List -->
+            <div class="card">
+              <div class="card-header-styled">
+                <h3 class="card-title">⚠️ تسجيل خصم لموظف</h3>
+              </div>
+              <form id="addDeductionForm">
+                <div class="form-group">
+                  <label for="deductionEmployeeSelect">اختر الموظف:</label>
+                  <select id="deductionEmployeeSelect" class="input-field" required>
+                    <!-- Populated via JS -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="deductionDateInput">تاريخ الخصم:</label>
+                  <input type="date" id="deductionDateInput" class="input-field" required>
+                </div>
+                <div class="form-group">
+                  <label for="deductionDaysInput">قيمة الخصم (أيام أو مبلغ):</label>
+                  <input type="text" id="deductionDaysInput" class="input-field" placeholder="مثال: خصم يوم / أو نصف يوم" required>
+                </div>
+                <div class="form-group">
+                  <label for="deductionReasonInput">سبب الخصم:</label>
+                  <input type="text" id="deductionReasonInput" class="input-field" placeholder="مثال: تأخير / غياب بدون إذن">
+                </div>
+                <button type="submit" class="btn-danger">تسجيل الخصم</button>
+              </form>
+
+              <div class="table-responsive" style="margin-top:20px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>كود</th>
+                      <th>الاسم</th>
+                      <th>التاريخ</th>
+                      <th>الخصم</th>
+                      <th>حذف</th>
+                    </tr>
+                  </thead>
+                  <tbody id="deductionsTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Sub-Tab 4: Monthly Reports & Excel Export -->
+        <div id="adminTabReports" class="admin-tab-content">
+          <div class="excel-export-box">
+            <div class="excel-export-header">
+              <div>
+                <h3 style="font-size: 20px; font-weight: 800; color: #15803d; display: flex; align-items: center; gap: 8px;">
+                  <span>📊</span> كشف الحضور الشهري وتصدير الإكسيل
+                </h3>
+                <p style="font-size: 13px; color: #475569; margin-top: 4px;">
+                  تصدير شيت إكسيل رسمي لشركة فيكتوس VICTOS يحتوي على: اسم الموظف، مواعيد الحضور اليومي، مواعيد الانصراف، خانة الإجازات، وخانة الخصم.
+                </p>
+              </div>
+
+              <!-- Export Trigger Button -->
+              <button type="button" id="btnExportExcelReport" class="btn-export-excel">
+                <span>📑</span> تحميل كشف إكسيل (.xlsx)
+              </button>
+            </div>
+
+            <div class="excel-filters">
+              <div class="form-group">
+                <label for="reportMonthSelect">اختر الشهر والسنة:</label>
+                <input type="month" id="reportMonthSelect" class="input-field" onchange="previewMonthlyReport()">
+              </div>
+
+              <div class="form-group">
+                <label for="reportEmployeeSelect">اختر الموظف:</label>
+                <select id="reportEmployeeSelect" class="input-field" onchange="previewMonthlyReport()">
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview Table -->
+          <div class="card">
+            <div class="card-header-styled">
+              <h4 class="card-title">معاينة فورية لكشف الشهر</h4>
+              <span class="card-badge">معاينة قبل التصدير</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الموظف</th>
+                    <th>التاريخ واليوم</th>
+                    <th>مواعيد الحضور اليومي</th>
+                    <th>مواعيد الانصراف</th>
+                    <th>خانة الإجازات</th>
+                    <th>خانة الخصم</th>
+                  </tr>
+                </thead>
+                <tbody id="reportPreviewTableBody">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 5: Database Backup & Security -->
+        <div id="adminTabBackup" class="admin-tab-content">
+          <div class="card">
+            <div class="card-header-styled">
+              <h3 class="card-title">النسخ الاحتياطي والأمان لقاعدة البيانات</h3>
+            </div>
+            <p style="color: var(--victos-text-muted); margin-bottom: 20px;">
+              يتم حفظ جميع بيانات الموظفين والحضور والانصراف تلقائياً على جهاز الكمبيوتر. يمكنك تنزيل نسخة احتياطية في أي وقت ونقلها أو استعادتها بسهولة.
+            </p>
+            <div style="display:flex; gap:16px; flex-wrap:wrap;">
+              <button type="button" id="btnExportBackup" class="btn-primary">
+                💾 تنزيل نسخة احتياطية شاملة (JSON)
+              </button>
+              <label class="btn-secondary" style="cursor: pointer; display: inline-flex; align-items:center;">
+                📂 استعادة نسخة احتياطية من ملف
+                <input type="file" id="restoreFileInput" accept=".json" style="display: none;">
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       Modal: Admin Authentication (Password: osama230)
+       ========================================================================= -->
+  <div id="adminAuthModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/vector_logo_circle.png" style="width:36px; height:36px; border-radius:50%;" alt="Vector">
+          <h3>🔒 الدخول إلى لوحة إدارة شركة فيكتورز</h3>
+        </div>
+        <button type="button" id="closeAdminAuthModal" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; margin: 8px 0 16px;">
+          <img src="assets/vector_logo_circle.png" style="width:70px; height:70px; border-radius:50%; box-shadow:0 4px 15px rgba(217,4,41,0.25); border:2px solid #ffffff;" alt="شركة فيكتورز لإدارة العاملين">
+          <h4 style="margin-top: 8px; font-weight: 800; color: var(--victos-blue);">شركة فيكتورز لإدارة العاملين</h4>
+          <span style="font-size: 12px; color: var(--victos-text-muted);">VICTORS STAFF MANAGEMENT</span>
+        </div>
+        <p style="font-size: 14px; color: #475569; margin-bottom: 16px; text-align: center;">
+          هذه الخانة مخصصة للإدارة فقط لإضافة وتعديل بيانات الموظفين والتقارير. أدخل كلمة مرور الأدمن للمتابعة:
+        </p>
+        <form id="adminAuthForm">
+          <div class="form-group">
+            <label for="adminPasswordInput">كلمة مرور الإدارة:</label>
+            <input 
+              type="password" 
+              id="adminPasswordInput" 
+              class="input-field" 
+              placeholder="اكتب كلمة مرور الأدمن..." 
+              required
+            >
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+            <button type="button" class="btn-secondary" onclick="closeAdminModal()">إلغاء</button>
+            <button type="submit" class="btn-primary">تسجيل الدخول</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <p>© شركة فيكتورز لإدارة العاملين (VICTORS) - جميع الحقوق محفوظة | نظام الحضور والانصراف المكتبي</p>
+  </footer>
+
+  <!-- Scripts: Local SheetJS for Excel and Main Application Controller -->
+  <script src="js/xlsx.full.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
